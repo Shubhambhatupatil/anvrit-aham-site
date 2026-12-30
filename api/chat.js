@@ -51,9 +51,12 @@ export async function POST(request) {
   if (!Array.isArray(messages) || messages.length < 1 || messages.length > 30 ||
       messages.some(message =>
         !message || !['user', 'assistant'].includes(message.role) ||
-        typeof message.content !== 'string' || message.content.length > 4000
+        typeof message.content !== 'string'
       ) || messages.at(-1).role !== 'user') {
     return fail(400, 'Invalid chat messages.');
+  }
+  if (messages.some(message => message.content.length > 4000)) {
+    return fail(413, 'A message is too long. Keep each message under 4,000 characters.');
   }
 
   let total = 0;
