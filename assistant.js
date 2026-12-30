@@ -15,13 +15,36 @@ export function initAssistant(setState){
     u.onstart = () => setState('speaking'); u.onend = u.onerror = () => setState('idle');
     speechSynthesis.speak(u);
   }
+  let history = [], busy = null;
+  try { history = JSON.parse(localStorage.getItem('aham-chat')) || []; } catch {}
+  const save = () => { try { localStorage.setItem('aham-chat', JSON.stringify(history.slice(-30))); } catch {} };
+  const transcript = () => { $('chat').textContent = history.map(m => (m.role === 'user' ? 'You: ' : 'AHAM: ') + m.content).join('\n\n'); };
+  transcript();
+  $('clear').onclick = () => { busy?.abort(); history = []; save(); transcript(); };
+  fetch('./api/chat').then(r => { $('health').textContent = r.ok ? 'AI is ready.' : 'AI is not available on this deployment.'; })
+    .catch(() => { $('health').textContent = 'AI is not available.'; });
+  async function chat(text){
+    busy?.abort(); const mine = busy = new AbortController();
+    window.speechSynthesis?.cancel(); setState('thinking'); $('reply').textContent = '';
+    const messages = [...history, { role:'user', content:text }];
+    try {
+      const r = await fetch('./api/chat', { method:'POST', signal:mine.signal, body:JSON.stringify({ messages }),
+        headers:{ 'content-type':'application/json', 'x-access-code':encodeURIComponent($('code').value) } });
+      if(!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'AI is not available here.');
+      const reader = r.body.getReader(), decoder = new TextDecoder(); let answer = '';
+      for(;;){ const { done, value } = await reader.read(); if(done) break; answer += decoder.decode(value, { stream:true }); $('reply').textContent = answer; }
+      if(!answer) throw new Error('No answer was received. Try again.');
+      history = [...messages, { role:'assistant', content:answer }]; save(); transcript(); setState('idle');
+      reply(answer, answer, VOICE[/[\u0900-\u097f]/.test(answer) && lang === 'en' ? 'hi' : lang]);
+    } catch(e){ if(e.name !== 'AbortError'){ $('reply').textContent = e.message; setState('idle'); } }
+  }
   const show = p => `${p.ref}\n${p.sa}\n${p.iast}\n${p[lang]}`;
   const press = (id, ok) => { if(ok) $(id).click(); };
   const sim = kind => { $('kind').value = kind; $('kind').onchange(); $('sim').scrollIntoView(); press('play', $('play').textContent === 'Play'); };
   const speed = step => { const s = $('speed'); s.selectedIndex = Math.max(0, Math.min(s.options.length-1, s.selectedIndex+step)); reply('Speed: ' + s.selectedOptions[0].text); };
   const run = {
-    stop: () => { window.speechSynthesis?.cancel(); recog?.abort(); setState('idle'); $('reply').textContent = 'Stopped.'; },
-    introduce: () => reply('I am AHAM, a research project by ANVRITAI. I follow a fixed set of commands; no AI model is connected.'),
+    stop: () => { busy?.abort(); window.speechSynthesis?.cancel(); recog?.abort(); setState('idle'); $('reply').textContent = 'Stopped.'; },
+    introduce: () => reply('I am AHAM, a research project by ANVRITAI. I follow a fixed set of commands; turn on Ask AI to chat.'),
     language: a => { lang = /mar|मरा/.test(a) ? 'mr' : /hin|हिं|हिन्/.test(a) ? 'hi' : 'en'; reply('Passage meanings and microphone language: ' + VOICE[lang]); },
     orbit: () => { sim('orbit'); reply('Showing a simplified gravity and orbit model.'); },
     eco: () => { sim('eco'); reply('Showing a simplified predator and prey model.'); },
@@ -40,7 +63,8 @@ export function initAssistant(setState){
   function handle(text){
     pending = false; $('confirm').hidden = true;
     const c = parse(text);
-    if(c) run[c.id](c.arg); else reply('I cannot do that yet. Try “show orbits”, “explain karma” or “save note: …”.');
+    if($('ai').checked && c?.id !== 'stop') chat(text);
+    else if(c) run[c.id](c.arg); else reply('I cannot do that yet. Try “show orbits”, “explain karma” or “save note: …”.');
     const li = document.createElement('li'); li.textContent = `${text} → ${c?.id || 'unsupported'}`; $('log').prepend(li);
   }
   $('send').onclick = () => { if($('cmd').value.trim()) handle($('cmd').value); $('cmd').value = ''; };
