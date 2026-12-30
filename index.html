@@ -19,7 +19,7 @@ label{display:block;margin:.5rem}.dim{color:var(--dim)}
 </style>
 </head>
 <body>
-<nav><b>AHAM</b><a href="#meet">Meet AHAM</a><a href="#sim">Simulations</a><a href="#honest">Transparency</a><a href="#about">About</a></nav>
+<nav><b>AHAM</b><a href="#meet">Meet AHAM</a><a href="#talk">Command AHAM</a><a href="#knowledge">Knowledge</a><a href="#sim">Simulations</a><a href="#honest">Transparency</a><a href="#about">About</a></nav>
 <section id="meet">
   <canvas id="face" role="img" aria-label="AHAM avatar: a face of starlight with golden eyes inside a turning cosmic crown"></canvas>
   <h1>AHAM</h1>
@@ -28,6 +28,16 @@ label{display:block;margin:.5rem}.dim{color:var(--dim)}
   <p class="dim">Preview avatar states:</p>
   <div id="states"><button>idle</button><button>listening</button><button>thinking</button><button>speaking</button></div>
 </section>
+<section id="talk">
+  <h2>Command AHAM</h2>
+  <input id="cmd" aria-label="Command" placeholder="explain karma" maxlength="300" style="font:inherit;padding:.5rem;width:min(100%,24rem)">
+  <button id="send">Run</button><button id="mic">🎙 Push to talk</button>
+  <label><input id="aloud" type="checkbox" checked> Speak replies · speed <input id="rate" type="range" min="0.6" max="1.4" step="0.1" value="1" aria-label="Speaking speed"></label>
+  <p id="reply" aria-live="polite" style="white-space:pre-line"></p><button id="confirm" hidden>Confirm delete</button>
+  <ul id="log" class="dim" aria-label="Command log" style="list-style:none;padding:0"></ul>
+  <p class="dim">The microphone runs only after you press the button. Some browsers send the audio to their own servers to recognise it. Notes stay in this browser.</p>
+</section>
+<section id="knowledge"><h2>Sanatan knowledge</h2><p class="dim">A starter library of five passages. Verify the Sanskrit against a scholarly edition.</p><div id="library"></div></section>
 <section id="sim">
   <h2>Worlds through time</h2>
   <label>Simulation <select id="kind"><option value="orbit">Gravity and orbits</option><option value="eco">Predators and prey</option><option value="wave">Two-source waves</option></select></label>
@@ -41,7 +51,7 @@ label{display:block;margin:.5rem}.dim{color:var(--dim)}
 <section id="honest">
   <h2>What works today</h2>
   <p>The avatar, its animation states and the three simulations run in your browser. The introduction is a fixed script read by your device’s voice.</p>
-  <p>No AI model is connected, so AHAM cannot chat, listen or reason yet. The avatar’s expressions are interface design. AHAM is not claimed to be conscious, sentient or divine.</p>
+  <p>No AI model is connected. AHAM matches a fixed set of commands and cannot hold a conversation or reason. The avatar’s expressions are interface design. AHAM is not claimed to be conscious, sentient or divine.</p>
 </section>
 <section id="about"><h2>About</h2><p>AHAM is developed under ANVRITAI. Founder: Shubham Bhatu Patil.</p><p class="dim">Designed in Bharat, built for the world.</p></section>
 <script type="module" src="./app.js"></script>

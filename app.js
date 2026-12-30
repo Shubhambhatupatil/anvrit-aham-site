@@ -1,4 +1,5 @@
 import { orbit, ecosystem, wave } from './sim.js';
+import { initAssistant } from './assistant.js';
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fit = c => { const s = Math.round(c.clientWidth*Math.min(devicePixelRatio,2)); if(c.width !== s) c.width = c.height = s;
@@ -82,6 +83,7 @@ $('play').onclick = () => { playing = !playing; $('play').textContent = playing 
 $('dir').onclick = () => { direction *= -1; $('dir').textContent = 'Direction: ' + (direction > 0 ? 'forward' : 'backward'); };
 $('time').oninput = () => frame = +$('time').value;
 build(false);
+initAssistant(s => state = s);
 (function loop(ms){
   if(playing){ frame = (frame + direction*+$('speed').value + 6000) % 6000; $('time').value = Math.floor(frame); }
   face(calm ? 1 : (ms || 0)/1000); world();
