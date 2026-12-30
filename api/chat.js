@@ -169,9 +169,13 @@ export default async function handler(req, res) {
     }
     let body;
     if (req.method !== 'GET' && req.method !== 'HEAD') {
-      const parts = [];
-      for await (const part of req) parts.push(Buffer.from(part));
-      body = Buffer.concat(parts);
+      if (req.body !== undefined) {
+        body = Buffer.from(typeof req.body === 'string' ? req.body : JSON.stringify(req.body));
+      } else {
+        const parts = [];
+        for await (const part of req) parts.push(Buffer.from(part));
+        body = Buffer.concat(parts);
+      }
     }
     const request = new Request(new URL(req.url || '/api/chat', 'https://' + (req.headers.host || 'localhost')), {
       method: req.method || 'GET',
