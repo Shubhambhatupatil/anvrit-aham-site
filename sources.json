@@ -1,0 +1,57 @@
+[
+ {
+  "id": "gptoss-readme",
+  "title": "gpt-oss README",
+  "author": "OpenAI",
+  "published": "2025",
+  "license": "Apache-2.0",
+  "url": "https://raw.githubusercontent.com/openai/gpt-oss/main/README.md",
+  "retrieved": "2026-12-30",
+  "bytes": 24453,
+  "sha256": "578ad0f82c1d823229f9bf2b52b3f1c55ce82772ac57f634f0ca4eb46a6370aa"
+ },
+ {
+  "id": "gptoss-license",
+  "title": "gpt-oss LICENSE",
+  "author": "OpenAI",
+  "published": "2025",
+  "license": "Apache-2.0",
+  "url": "https://raw.githubusercontent.com/openai/gpt-oss/main/LICENSE",
+  "retrieved": "2026-12-30",
+  "bytes": 11358,
+  "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+ },
+ {
+  "id": "d2l-attention",
+  "title": "Dive into Deep Learning: Queries, Keys and Values",
+  "author": "D2L authors",
+  "published": "not stated in file",
+  "license": "CC BY-SA 4.0",
+  "url": "https://raw.githubusercontent.com/d2l-ai/d2l-en/master/chapter_attention-mechanisms-and-transformers/queries-keys-values.md",
+  "retrieved": "2026-12-30",
+  "bytes": 11243,
+  "sha256": "880642f004c40c95fc5ecc0b6dee98aedb5fc014ab814bbff35838441de12c8d"
+ },
+ {
+  "id": "d2l-self-attention",
+  "title": "Dive into Deep Learning: Self-Attention",
+  "author": "D2L authors",
+  "published": "not stated in file",
+  "license": "CC BY-SA 4.0",
+  "url": "https://raw.githubusercontent.com/d2l-ai/d2l-en/master/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.md",
+  "retrieved": "2026-12-30",
+  "bytes": 18450,
+  "sha256": "8b6eeedba841fbd231edaa5f0f1524bf17c82449623bd2e46f8da21a0cead35f"
+ },
+ {
+  "id": "d2l-linear-algebra",
+  "title": "Dive into Deep Learning: Linear Algebra",
+  "author": "D2L authors",
+  "published": "not stated in file",
+  "license": "CC BY-SA 4.0",
+  "url": "https://raw.githubusercontent.com/d2l-ai/d2l-en/master/chapter_preliminaries/linear-algebra.md",
+  "retrieved": "2026-12-30",
+  "bytes": 32964,
+  "sha256": "9da729424d50142267f032edee3d0ba0c117597be3692c366a78b58f1acf9a98"
+ }
+]

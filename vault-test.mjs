@@ -1,0 +1,11 @@
+import chunks from './vault/index.json' with { type:'json' };
+import { searchVault, tokens } from './vault/search.js';
+let failed = 0; const check = (n, ok) => { if(!ok) failed++; console.log(ok?'PASS':'FAIL', n); };
+const top = q => searchVault(chunks, q)[0]?.id;
+check('finds attention chapter', top('queries keys values attention')?.startsWith('d2l'));
+check('finds linear algebra', top('matrix transpose tensor') === 'd2l-linear-algebra');
+check('finds model memory requirement', searchVault(chunks,'gpt-oss-120b 80GB GPU memory').some(c => c.id === 'gptoss-readme'));
+check('unrelated query returns nothing', searchVault(chunks,'zzqx vvkw').length === 0);
+check('keeps Devanagari words whole', tokens('ज्ञान आत्मा').join() === 'ज्ञान,आत्मा');
+check('every chunk has provenance', chunks.every(c => c.url && c.license));
+process.exitCode = failed ? 1 : 0;
