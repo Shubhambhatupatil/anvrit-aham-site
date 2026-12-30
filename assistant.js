@@ -21,8 +21,14 @@ export function initAssistant(setState){
   const transcript = () => { $('chat').textContent = history.map(m => (m.role === 'user' ? 'You: ' : 'AHAM: ') + m.content).join('\n\n'); };
   transcript();
   $('clear').onclick = () => { busy?.abort(); history = []; save(); transcript(); };
-  fetch('./api/chat').then(r => { $('health').textContent = r.ok ? 'AI is ready.' : 'AI is not available on this deployment.'; })
-    .catch(() => { $('health').textContent = 'AI is not available.'; });
+  fetch('./api/chat', { headers: { accept: 'application/json' } })
+    .then(async r => {
+      const data = await r.json().catch(() => ({}));
+      $('health').textContent = r.ok && data.ready
+        ? 'AI is ready.'
+        : (data.error || 'AI is not available on this deployment.');
+    })
+    .catch(() => { $('health').textContent = 'AI health check failed.'; });
   async function chat(text){
     busy?.abort(); const mine = busy = new AbortController();
     window.speechSynthesis?.cancel(); setState('thinking'); $('reply').textContent = '';
