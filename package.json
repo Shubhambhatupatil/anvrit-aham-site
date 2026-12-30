@@ -1,0 +1,13 @@
+{
+  "name": "aham-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test:api": "node api-test.mjs",
+    "test:commands": "node command-test.mjs",
+    "test:sim": "node sim-test.mjs"
+  }
+}
