@@ -1,7 +1,4 @@
-# ANVRIT AHAM — Public Research Site
-
-Public-facing homepage for the ANVRIT AHAM research initiative. The private research repository and its implementation details remain separate.
-
-## Deployment
-
-This site is designed for GitHub Pages. In repository **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. The site URL is `https://shubhambhatupatil.github.io/anvrit-aham-site/`.
+# AHAM V1, slice 1
+Static site, no build step. Run: `python -m http.server 8000`. Test: `node sim-test.mjs`.
+Deploy: put these files in a new GitHub repository and import it in Vercel with the "Other" preset.
+Do not put confidential research in this repository or folder.
